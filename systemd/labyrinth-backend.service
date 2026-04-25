@@ -1,0 +1,21 @@
+[Unit]
+Description=Labyrinth backend (FastAPI)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/www/wwwroot/yanlai.agaii.org/Labyrinth-backend
+EnvironmentFile=/www/wwwroot/yanlai.agaii.org/Labyrinth-backend/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/www/wwwroot/yanlai.agaii.org/Labyrinth-backend/.venv/bin/python /www/wwwroot/yanlai.agaii.org/Labyrinth-backend/run.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=labyrinth-backend
+
+[Install]
+WantedBy=multi-user.target

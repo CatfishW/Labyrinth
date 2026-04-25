@@ -1,0 +1,28 @@
+{
+  "name": "Labyrinth — Situational English",
+  "short_name": "Labyrinth",
+  "description": "Situational English flashcards for real-world scenarios.",
+  "start_url": "/Labyrinth/",
+  "scope": "/Labyrinth/",
+  "display": "standalone",
+  "background_color": "#e8f0e8",
+  "theme_color": "#6b8e6b",
+  "icons": [
+    {
+      "src": "/Labyrinth/icon-clean-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Labyrinth/icon-clean-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/Labyrinth/maskable-icon-clean-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

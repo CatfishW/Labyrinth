@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+backend/data/
+backend/media/
+backend/.env
+backend/.venv_test/
+.DS_Store
+.vscode/
+.idea/

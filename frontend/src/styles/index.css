@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 232 240 232;
+    --paper-dark: 218 228 218;
+    --sepia: 60 80 60;
+    --ink: 34 44 34;
+    --accent: 107 142 107;
+    --accent-deep: 74 112 74;
+    --moss: 85 115 85;
+    --indie-blue: 55 85 75;
+    --polaroid: 240 248 240;
+    --shadow-ink: 34 44 34;
+    --paper-wash-a: rgba(200, 220, 200, 0.75);
+    --paper-wash-b: rgba(232, 240, 232, 1);
+    --paper-wash-c: rgba(218, 228, 218, 1);
+    --grain-a: rgba(60, 80, 60, 0.08);
+    --grain-b: rgba(60, 80, 60, 0.05);
+  }
+  html[data-theme="paper"] {
+    --paper: 245 236 215;
+    --paper-dark: 232 220 186;
+    --sepia: 107 79 43;
+    --ink: 26 20 14;
+    --accent: 210 106 63;
+    --accent-deep: 158 66 34;
+    --moss: 95 122 85;
+    --indie-blue: 47 72 88;
+    --polaroid: 251 246 232;
+    --shadow-ink: 26 20 14;
+    --paper-wash-a: rgba(243, 220, 178, 0.75);
+    --paper-wash-b: rgba(245, 236, 215, 1);
+    --paper-wash-c: rgba(232, 220, 186, 1);
+    --grain-a: rgba(107, 79, 43, 0.09);
+    --grain-b: rgba(107, 79, 43, 0.06);
+  }
+  html[data-theme="light"] {
+    --paper: 252 250 244;
+    --paper-dark: 238 234 222;
+    --sepia: 92 83 68;
+    --ink: 25 25 26;
+    --accent: 62 106 184;
+    --accent-deep: 35 74 140;
+    --moss: 93 130 105;
+    --indie-blue: 45 75 110;
+    --polaroid: 255 255 250;
+    --shadow-ink: 25 25 26;
+    --paper-wash-a: rgba(245, 248, 255, 0.8);
+    --paper-wash-b: rgba(252, 250, 244, 1);
+    --paper-wash-c: rgba(238, 234, 222, 1);
+    --grain-a: rgba(30, 45, 70, 0.05);
+    --grain-b: rgba(30, 45, 70, 0.035);
+  }
+  html[data-theme="infj"] {
+    --paper: 244 238 248;
+    --paper-dark: 224 214 235;
+    --sepia: 95 78 116;
+    --ink: 32 24 43;
+    --accent: 137 99 168;
+    --accent-deep: 92 63 122;
+    --moss: 101 130 117;
+    --indie-blue: 60 82 120;
+    --polaroid: 252 248 255;
+    --shadow-ink: 32 24 43;
+    --paper-wash-a: rgba(232, 219, 246, 0.78);
+    --paper-wash-b: rgba(244, 238, 248, 1);
+    --paper-wash-c: rgba(218, 230, 226, 1);
+    --grain-a: rgba(95, 78, 116, 0.1);
+    --grain-b: rgba(32, 24, 43, 0.055);
+  }
+  html[data-theme="sage"] {
+    --paper: 232 240 232;
+    --paper-dark: 218 228 218;
+    --sepia: 60 80 60;
+    --ink: 34 44 34;
+    --accent: 107 142 107;
+    --accent-deep: 74 112 74;
+    --moss: 85 115 85;
+    --indie-blue: 55 85 75;
+    --polaroid: 240 248 240;
+    --shadow-ink: 34 44 34;
+    --paper-wash-a: rgba(200, 220, 200, 0.75);
+    --paper-wash-b: rgba(232, 240, 232, 1);
+    --paper-wash-c: rgba(218, 228, 218, 1);
+    --grain-a: rgba(60, 80, 60, 0.08);
+    --grain-b: rgba(60, 80, 60, 0.05);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: rgb(var(--paper));
+    background-image:
+      radial-gradient(var(--grain-a) 1px, transparent 1px),
+      radial-gradient(var(--grain-b) 1px, transparent 1px),
+      linear-gradient(160deg, var(--paper-wash-a), var(--paper-wash-b) 55%, var(--paper-wash-c));
+    background-size:
+      6px 6px,
+      9px 9px,
+      100% 100%;
+    background-attachment: fixed;
+    color: rgb(var(--ink));
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  html[data-theme="infj"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(110deg, transparent 0 19px, rgba(95, 78, 116, 0.05) 20px, transparent 21px),
+      radial-gradient(circle at 18% 24%, rgba(137, 99, 168, 0.12), transparent 17%),
+      radial-gradient(circle at 78% 12%, rgba(101, 130, 117, 0.12), transparent 14%);
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+  }
+  ::selection {
+    background: #d26a3f;
+    color: #fbf6e8;
+  }
+}
+
+@layer components {
+  .btn-brutal {
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ink bg-paper px-4 py-2 font-semibold tracking-wide text-ink shadow-brutalSm transition-all hover:-translate-y-0.5 hover:shadow-brutal active:translate-y-0 active:shadow-brutalXs;
+  }
+  .btn-brutal-dark {
+    @apply btn-brutal bg-ink text-paper hover:bg-ink/90;
+  }
+  .btn-brutal-accent {
+    @apply btn-brutal bg-accent text-paper hover:bg-accent/90;
+  }
+  .brutal-card {
+    @apply relative rounded-[2px] border-2 border-ink bg-polaroid shadow-brutalSm;
+  }
+  .tape-strip {
+    position: absolute;
+    background: rgba(230, 200, 140, 0.75);
+    backdrop-filter: blur(1px);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+  }
+  .chromatic {
+    filter: drop-shadow(-1px 0 0 rgba(210, 106, 63, 0.7))
+      drop-shadow(1px 0 0 rgba(47, 72, 88, 0.7));
+  }
+  .paper-grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(107, 79, 43, 0.08) 1px, transparent 1px);
+    background-size: 4px 4px;
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+  }
+  input.ink-field,
+  textarea.ink-field,
+  select.ink-field {
+    @apply w-full border-2 border-ink bg-paper/80 px-3 py-2 font-body text-ink placeholder:text-ink/40 focus:bg-polaroid focus:outline-none focus:shadow-brutalXs;
+  }
+  .label-sm {
+    @apply block text-xs font-semibold uppercase tracking-[0.18em] text-sepia;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 border border-ink/80 bg-paper px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-ink;
+  }
+  .vhs-edge {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    box-shadow:
+      inset 0 0 0 2px rgba(210, 106, 63, 0.55),
+      inset 0 0 40px rgba(47, 72, 88, 0.35);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+}
+
+/* Mobile touch */
+button, a, canvas, [role="presentation"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 20, 14, 0.55);
+  border-radius: 999px;
+  border: 2px solid rgba(245, 236, 215, 0.6);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 20, 14, 0.85);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.animate-shake { animation: shake 0.3s ease-in-out; }
