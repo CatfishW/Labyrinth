@@ -10,3 +10,8 @@ backend/.venv_test/
 .DS_Store
 .vscode/
 .idea/
+ios/Pods/
+ios/build/
+*.ipa
+*.dSYM.zip
+*.xcarchive
